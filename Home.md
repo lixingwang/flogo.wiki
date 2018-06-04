@@ -24,20 +24,20 @@ Take an example doing an array mapping inside a rest trigger.
                 "value": {
                     "fields": [
                         {
-                            "from": "$.id",
-                            "to": "$$['id']",
+                            "from": "$.id1",
+                            "to": "$$['id1']",
                             "type": "primitive"
                         },
                         {
                             "fields": [
                                 {
-                                    "from": "$.id",
-                                    "to": "$$['id']",
+                                    "from": "$.id2",
+                                    "to": "$$['id2']",
                                     "type": "primitive"
                                 },
                                 {
-                                    "from": "$.name",
-                                    "to": "$$['name']",
+                                    "from": "$.name2",
+                                    "to": "$$['name2']",
                                     "type": "primitive"
                                 }
                             ],
@@ -46,8 +46,8 @@ Take an example doing an array mapping inside a rest trigger.
                             "type": "foreach"
                         },
                         {
-                            "from": "$.name",
-                            "to": "$$['name']",
+                            "from": "$.name1",
+                            "to": "$$['name1']",
                             "type": "primitive"
                         }
                     ],
@@ -57,10 +57,14 @@ Take an example doing an array mapping inside a rest trigger.
                 }
             },
             {
-                "mapTo": "rootField",
+                "mapTo": "flowRootField",
                 "type": "expression",
                 "value": "$.body.rootField"
             }
         ]
 }
 ```
+1. Straight mapping trigger root field(`$.body.rootField`) to `flowRootField`. `$.body` means get currect tirgger attribute `body`.
+2. Another mapping is an array mapping structure. Map trigger output `$.body.triggerOutputLevel1` to `flowInputLevel1`, both are JSON array. foreach `trigger outputLevel1` and assigin it's `id1` and `name1` to flow flowInputLevel1 field `id1` and `name1`, same with second level.
+
+For both 1 and 2 mapping are using `$.` the prefix which confuses.
